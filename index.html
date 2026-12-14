@@ -84,6 +84,7 @@ section{padding:84px 0}
 .pr{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .pr .im{aspect-ratio:1;background:#f0f0f0;display:grid;place-items:center}
 .pr .im img{width:100%;height:100%;object-fit:cover}
+.gPen .im{background:#fff}.gPen .im img{object-fit:contain;padding:8%}
 .pr .tx{padding:16px 18px 20px}
 .pr .mc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:600}
 .pr h3{font-size:20px;margin:4px 0 8px}
@@ -196,10 +197,11 @@ footer .base{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:20px;di
  </div>
 
  <div class="painel" id="canetas">
-  <div class="listas" style="margin-top:0">
-   <div class="lista"><h3>Parker</h3><ul><li>Parker Jotter<b>12,80 €</b></li><li>Parker Jotter XL Monochrome Gold<b>37,99 €</b></li><li>Parker IM preto mate / azul<b>70,95 €</b></li><li>Tinteiro Parker 57 ml<b>8,50 €</b></li></ul></div>
-   <div class="lista"><h3>Sheaffer Sentinel e VFM</h3><ul><li>Sentinel mate<b>17,90 €</b></li><li>Sentinel aço<b>19,30 €</b></li><li>VFM cinza mate<b>27,80 €</b></li><li>VFM cromado e dourado<b>35,70 €</b></li></ul></div>
-   <div class="lista"><h3>Para uma ocasião especial</h3><ul><li>Sheaffer Sentinel Metallics<b>35,80 €</b></li><li>Sheaffer 100 aço escovado<b>42,50 €</b></li><li>Sheaffer Legacy Coppertone<b>355,00 €</b></li></ul></div>
+  <div class="grelha gPen" id="gPen"></div>
+  <div class="listas">
+   <div class="lista"><h3>Parker</h3><ul><li>Parker IM preto mate / azul<b>70,95 €</b></li><li>Tinteiro Parker 57 ml<b>8,50 €</b></li></ul></div>
+   <div class="lista"><h3>Mais Sheaffer</h3><ul><li>Sentinel mate<b>17,90 €</b></li><li>Sentinel Metallics (3 cores)<b>35,80 €</b></li></ul></div>
+   <div class="lista"><h3>Peça de coleção</h3><ul><li>Sheaffer Legacy Coppertone<b>355,00 €</b></li></ul></div>
   </div>
  </div>
 
@@ -260,6 +262,9 @@ else{est.classList.add('fechado');const amanha=m<ab?'hoje':'amanhã';est.querySe
 const CAN=[['Victorinox','Spartan','spartan',32.95],['Victorinox','Huntsman Wood','huntsWood',68.99],['Victorinox','Huntsman','huntsman',54.5],['Victorinox','Companion','companion',55.8],['Victorinox','Classic SD Colors','colors',30.4],['Victorinox','Deluxe Tinker','deluxe',71.3],['Victorinox','Ranger 55','ranger',95.5],['Victorinox','Rescue Tool','rescue',131.9]];
 const eur=v=>v.toFixed(2).replace('.',',')+' €';
 document.getElementById('gCan').innerHTML=CAN.map(([mc,n,i,p])=>`<div class="pr"><div class="im"><img loading="lazy" src="img/${i}.webp" alt="${mc} ${n}"></div><div class="tx"><div class="mc">${mc}</div><h3>${n}</h3><div class="preco">${eur(p)}</div></div></div>`).join('');
+// canetas
+const PEN=[['Parker','Jotter','pk_jotter2',12.8],['Parker','Jotter XL Monochrome Gold','pk_jotterxl',37.99],['Sheaffer','Sentinel aço','sh_sentinel1',19.3],['Sheaffer','Sentinel aço e dourado','sh_sentinel2',25.8],['Sheaffer','Sentinel preto','sh_sentinel3',25.8],['Sheaffer','VFM cinza mate','sh_vfm1',27.8],['Sheaffer','VFM cromado e dourado','sh_vfm9422',35.7],['Sheaffer','100 aço escovado','sh_s100',42.5]];
+document.getElementById('gPen').innerHTML=PEN.map(([mc,n,i,p])=>`<div class="pr"><div class="im"><img loading="lazy" src="img/${i}.webp" alt="${mc} ${n}"></div><div class="tx"><div class="mc">${mc}</div><h3>${n}</h3><div class="preco">${eur(p)}</div></div></div>`).join('');
 // carteiras
 const CORES={K009:['camel','castanho-claro','castanho-escuro','azul','cinza','preto'],KB001:['camel','castanho-escuro','bordeaux','verde','azul','preto']};
 document.getElementById('gCart').innerHTML=
